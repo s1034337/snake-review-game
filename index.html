@@ -23,7 +23,7 @@
 <body>
   <main>
     <header class="hero"><h1>讀文史知典故配對練習</h1><div class="teacher">阿禎老師</div><p class="scope">考題範圍：第貳篇第一單元〈各行各業〉</p></header>
-    <section id="intro" class="intro"><h2>吃典故，答配對！</h2><label>選擇題庫 <select id="unit" style="font:inherit;font-weight:700;color:#61422e;background:#fffaf0;padding:8px;border:2px solid #bd91af;border-radius:10px"><option>第一單元〈各行各業〉</option><option>第二單元〈環境團體〉</option><option>第三單元〈男女有別〉</option><option>第四單元〈物質生活〉</option><option>第五單元〈醫學法律〉</option></select></label><dl class="instructions"><div><dt>操作方式</dt><dd>在草地上滑動，或點選方向按鈕控制小蛇；電腦也可使用方向鍵。</dd></div><div><dt>配對作答</dt><dd>吃到「典」字球後，選出正確典故。答對，小蛇會立即繼續前進。</dd></div><div><dt>答錯解析</dt><dd>答錯會顯示正確答案與解析，閱讀後按「重新開始」重玩。</dd></div><div><dt>移動規則</dt><dd>碰到邊框會從另一側穿出，請避開自己的身體。</dd></div><div><dt>計時挑戰</dt><dd>按下開始即計時，10 題全對時停止，完成秒數最少者獲勝。按暫停時，競速計時仍持續。</dd></div></dl><button id="start" class="start" type="button">開始挑戰！</button></section>
+    <section id="intro" class="intro"><h2>吃典故，答配對！</h2><label>選擇題庫 <select id="unit" style="font:inherit;font-weight:700;color:#61422e;background:#fffaf0;padding:8px;border:2px solid #bd91af;border-radius:10px"><option>第一單元〈各行各業〉</option><option>第二單元〈環境團體〉</option><option>第三單元〈男女有別〉</option><option>第四單元〈物質生活〉</option><option>第五單元〈醫學法律〉</option><option>第六單元〈戰亂和和平〉</option></select></label><dl class="instructions"><div><dt>操作方式</dt><dd>在草地上滑動，或點選方向按鈕控制小蛇；電腦也可使用方向鍵。</dd></div><div><dt>配對作答</dt><dd>吃到「典」字球後，選出正確典故。答對，小蛇會立即繼續前進。</dd></div><div><dt>答錯解析</dt><dd>答錯會顯示正確答案與解析，閱讀後按「重新開始」重玩。</dd></div><div><dt>移動規則</dt><dd>碰到邊框會從另一側穿出，請避開自己的身體。</dd></div><div><dt>計時挑戰</dt><dd>按下開始即計時，10 題全對時停止，完成秒數最少者獲勝。按暫停時，競速計時仍持續。</dd></div></dl><button id="start" class="start" type="button">開始挑戰！</button></section>
     <section id="game" class="game" hidden><div class="status"><div class="stat">已答對<b id="score">0 / 10</b></div><div class="stat">目前題目<b id="progress">1 / 10</b></div><div class="stat">挑戰秒數<b id="timer">0</b></div></div><div class="play-area"><div><div class="canvas-wrap"><canvas id="board" width="560" height="560" aria-label="典故貪食蛇遊戲區"></canvas></div><div class="controls" aria-label="方向控制"><button data-dir="up">↑</button><button data-dir="left">←</button><button data-dir="down">↓</button><button data-dir="right">→</button></div></div><aside class="guide"><h3>玩法</h3>使用鍵盤方向鍵，或下方按鈕控制小蛇。<br>吃到「典」字球後，選出正確典故。<br>碰到邊框會從另一側穿出，可以繼續遊戲！<br>記得避開自己的身體。</aside></div></section>
   </main>
   <section id="questionBox" class="question-box" hidden><div class="modal"><h2 id="modalTitle">典故配對</h2><div id="clue" class="clue"></div><div id="choices" class="choices"></div><p id="notice" class="notice"></p><div id="explain" class="explain" hidden></div><button id="action" class="again" type="button" hidden>繼續前進</button></div></section>
@@ -88,7 +88,19 @@
       {clue:"這名老中醫將畢生精力奉獻於（　　）之術，造福上萬名病患。",answer:"岐黃",explain:"「岐」指岐伯，「黃」指黃帝。《黃帝內經》中有許多兩人討論醫理的問答，因此「岐黃之術」指中醫醫術。"},
       {clue:"法律不允許我們（　　），要透過合法途徑解決紛爭。",answer:"以牙還牙，以眼還眼",explain:"這句話指用對方傷害自己的方式報復對方。句中的「透過合法途徑」提醒我們，遇到紛爭應依法處理，避免私下報復。"}
     ];
-    const units=[firstUnit,secondUnit,thirdUnit,fourthUnit,fifthUnit];
+    const sixthUnit=[
+      {clue:"比喻將戰爭轉變為和平。",answer:"化干戈為玉帛",explain:"「干戈」是盾和戈，代表戰爭。「玉帛」是古代交往時用的禮物，代表友好。放下兵器，改以禮物相交，就是從交戰轉為和好。"},
+      {clue:"比喻災禍或災難發生於內部。",answer:"禍起蕭牆",explain:"「蕭牆」是古代宮室大門內的屏牆，借指內部。禍患從牆內發生，表示問題出在自己人之間。"},
+      {clue:"比喻世外樂土或避世隱居的地方。",answer:"桃源",explain:"陶淵明〈桃花源記〉中的村民為躲避戰亂，住在與外界隔絕的地方，生活安定。後人便用「桃源」指這樣的樂土。"},
+      {clue:"比喻太平盛世。",answer:"擊壤",explain:"相傳堯在位時，有老人一邊玩擊壤遊戲，一邊唱著日出而作、日入而息的生活。後人用「擊壤」描寫百姓安居樂業的太平景象。"},
+      {clue:"借指「亂世」。",answer:"板蕩",explain:"〈板〉和〈蕩〉是《詩經・大雅》中的兩篇詩，都描寫政局混亂。後人把兩個篇名合起來，借指動盪的時代。"},
+      {clue:"一旦發生戰爭，百姓便會陷入（　　）的境地，為政者不可不慎。",answer:"生靈塗炭",explain:"「生靈」指百姓，「塗」指爛泥，「炭」指炭火。百姓像陷在泥沼和炭火中一樣，形容生活極為痛苦。"},
+      {clue:"外婆家的果園是我記憶中的（　　），那裡有我童年最無憂無慮的美好回憶。",answer:"伊甸園",explain:"《聖經》中的伊甸園是亞當和夏娃最初居住的樂園。這裡把外婆家的果園比作童年時無憂無慮的樂園。"},
+      {clue:"面對家族紛爭，他主動遞出（　　），期望化解矛盾，重建和睦關係。",answer:"橄欖枝",explain:"《聖經》中，鴿子銜回橄欖葉，讓挪亞知道洪水已退。橄欖枝後來成為和平的象徵，「遞出橄欖枝」就是主動表示願意和好。"},
+      {clue:"他這次考試慘遭（　　），不僅被父母狠狠責備，也讓他失去自信。",answer:"滑鐵盧",explain:"拿破崙在滑鐵盧一役大敗。後人用「滑鐵盧」比喻慘重的失敗，這裡指考試成績很不理想。"},
+      {clue:"為了爭奪那塊小小的蛋糕，兩個孩子吵得不可開交，真是（　　）。",answer:"蠻觸相爭",explain:"《莊子》寓言中，蠻氏和觸氏分住在蝸牛的兩隻角上，為了爭奪地盤而交戰。這裡比喻兩個孩子為了微小的利益爭吵不休。"}
+    ];
+    const units=[firstUnit,secondUnit,thirdUnit,fourthUnit,fifthUnit,sixthUnit];
     let pairs=firstUnit;
     const $=s=>document.querySelector(s),canvas=$("#board"),ctx=canvas.getContext("2d"),intro=$("#intro"),game=$("#game"),box=$("#questionBox"),scoreEl=$("#score"),progressEl=$("#progress"),timerEl=$("#timer"),clueEl=$("#clue"),choicesEl=$("#choices"),notice=$("#notice"),explainEl=$("#explain"),action=$("#action"),modalTitle=$("#modalTitle");
     const grid=14,cell=canvas.width/grid;let snake=[],dir={x:1,y:0},nextDir={x:1,y:0},food={x:9,y:7},deck=[],index=0,score=0,time=0,timer=null,loop=null,running=false,waiting=false;
@@ -97,7 +109,14 @@
     function spawnFood(){let p;do{p={x:Math.floor(Math.random()*grid),y:Math.floor(Math.random()*grid)}}while(snake.some(s=>s.x===p.x&&s.y===p.y));food=p}
     function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);for(let y=0;y<grid;y++)for(let x=0;x<grid;x++){ctx.fillStyle=(x+y)%2?"#c7eaa3":"#d9f2b9";ctx.fillRect(x*cell,y*cell,cell,cell)}ctx.fillStyle="#ef9a45";ctx.beginPath();ctx.arc((food.x+.5)*cell,(food.y+.5)*cell,cell*.33,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff8da";ctx.font=`900 ${cell*.46}px Microsoft JhengHei`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("典",(food.x+.5)*cell,(food.y+.53)*cell);snake.forEach((part,i)=>{ctx.fillStyle=i===0?"#357c5c":"#65a96c";ctx.beginPath();ctx.roundRect(part.x*cell+3,part.y*cell+3,cell-6,cell-6,9);ctx.fill();if(i===0){ctx.fillStyle="#fff";ctx.beginPath();ctx.arc((part.x+.33)*cell,(part.y+.34)*cell,3,0,Math.PI*2);ctx.arc((part.x+.67)*cell,(part.y+.34)*cell,3,0,Math.PI*2);ctx.fill()}})}
     function step(){if(!running||waiting||paused)return;dir=nextDir;const head={x:(snake[0].x+dir.x+grid)%grid,y:(snake[0].y+dir.y+grid)%grid};const eating=head.x===food.x&&head.y===food.y;const body=eating?snake:snake.slice(0,-1);if(body.some(s=>s.x===head.x&&s.y===head.y)){restart("小蛇碰到自己的身體了，從第一題再來！");return}snake.unshift(head);if(eating){waiting=true;draw();ask()}else snake.pop();draw()}
-    function ask(){const q=deck[index];modalTitle.textContent="吃到典故球！請完成配對";clueEl.textContent=q.clue;notice.textContent="";explainEl.hidden=true;action.hidden=true;choicesEl.innerHTML="";const options=shuffle([q.answer,...shuffle(pairs.map(p=>p.answer).filter(a=>a!==q.answer)).slice(0,3)]);options.forEach(option=>{const b=document.createElement("button");b.className="choice";b.textContent=option;b.onclick=()=>answer(option);choicesEl.append(b)});box.hidden=false}
+    // 避免同一道題出現兩個語意相近、都能成立的選項。
+    const similarAnswers=[["桃源","伊甸園"],["華佗再世","扁鵲重生"]];
+    function questionOptions(q){
+      const excluded=similarAnswers.find(group=>group.includes(q.answer))||[q.answer];
+      const others=pairs.map(p=>p.answer).filter(a=>!excluded.includes(a));
+      return shuffle([q.answer,...shuffle(others).slice(0,3)]);
+    }
+    function ask(){const q=deck[index];modalTitle.textContent="吃到典故球！請完成配對";clueEl.textContent=q.clue;notice.textContent="";explainEl.hidden=true;action.hidden=true;choicesEl.innerHTML="";const options=questionOptions(q);options.forEach(option=>{const b=document.createElement("button");b.className="choice";b.textContent=option;b.onclick=()=>answer(option);choicesEl.append(b)});box.hidden=false}
     function answer(option){const q=deck[index];choicesEl.querySelectorAll("button").forEach(b=>b.disabled=true);if(option===q.answer){score++;index++;scoreEl.textContent=`${score} / 10`;progressEl.textContent=index===10?"完成！":`${index+1} / 10`;box.hidden=true;if(index===10){finish()}else{spawnFood();draw();waiting=false}}else{notice.style.color="#a13d34";notice.textContent="答錯了，請看解析後重新開始。";explainEl.hidden=false;explainEl.textContent=`正確答案：${q.answer}。${q.explain}`;action.hidden=false;action.textContent="重新開始";action.onclick=()=>{box.hidden=true;restart()}}}
     let startedAt=0;
     function refreshTime(){time=(performance.now()-startedAt)/1000;timerEl.textContent=time.toFixed(1)}
