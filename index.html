@@ -23,7 +23,7 @@
 <body>
   <main>
     <header class="hero"><h1>讀文史知典故配對練習</h1><div class="teacher">阿禎老師</div><p class="scope">考題範圍：第貳篇第一單元〈各行各業〉</p></header>
-    <section id="intro" class="intro"><h2>吃典故，答配對！</h2><label>選擇題庫 <select id="unit" style="font:inherit;font-weight:700;color:#61422e;background:#fffaf0;padding:8px;border:2px solid #bd91af;border-radius:10px"><option>第一單元〈各行各業〉</option><option>第二單元（典故配對）</option></select></label><dl class="instructions"><div><dt>操作方式</dt><dd>在草地上滑動，或點選方向按鈕控制小蛇；電腦也可使用方向鍵。</dd></div><div><dt>配對作答</dt><dd>吃到「典」字球後，選出正確典故。答對，小蛇會立即繼續前進。</dd></div><div><dt>答錯解析</dt><dd>答錯會顯示正確答案與解析，閱讀後按「重新開始」重玩。</dd></div><div><dt>移動規則</dt><dd>碰到邊框會從另一側穿出，請避開自己的身體。</dd></div><div><dt>計時挑戰</dt><dd>按下開始即計時，10 題全對時停止，完成秒數最少者獲勝。按暫停時，競速計時仍持續。</dd></div></dl><button id="start" class="start" type="button">開始挑戰！</button></section>
+    <section id="intro" class="intro"><h2>吃典故，答配對！</h2><label>選擇題庫 <select id="unit" style="font:inherit;font-weight:700;color:#61422e;background:#fffaf0;padding:8px;border:2px solid #bd91af;border-radius:10px"><option>第一單元〈各行各業〉</option><option>第二單元〈環境團體〉</option></select></label><dl class="instructions"><div><dt>操作方式</dt><dd>在草地上滑動，或點選方向按鈕控制小蛇；電腦也可使用方向鍵。</dd></div><div><dt>配對作答</dt><dd>吃到「典」字球後，選出正確典故。答對，小蛇會立即繼續前進。</dd></div><div><dt>答錯解析</dt><dd>答錯會顯示正確答案與解析，閱讀後按「重新開始」重玩。</dd></div><div><dt>移動規則</dt><dd>碰到邊框會從另一側穿出，請避開自己的身體。</dd></div><div><dt>計時挑戰</dt><dd>按下開始即計時，10 題全對時停止，完成秒數最少者獲勝。按暫停時，競速計時仍持續。</dd></div></dl><button id="start" class="start" type="button">開始挑戰！</button></section>
     <section id="game" class="game" hidden><div class="status"><div class="stat">已答對<b id="score">0 / 10</b></div><div class="stat">目前題目<b id="progress">1 / 10</b></div><div class="stat">挑戰秒數<b id="timer">0</b></div></div><div class="play-area"><div><div class="canvas-wrap"><canvas id="board" width="560" height="560" aria-label="典故貪食蛇遊戲區"></canvas></div><div class="controls" aria-label="方向控制"><button data-dir="up">↑</button><button data-dir="left">←</button><button data-dir="down">↓</button><button data-dir="right">→</button></div></div><aside class="guide"><h3>玩法</h3>使用鍵盤方向鍵，或下方按鈕控制小蛇。<br>吃到「典」字球後，選出正確典故。<br>碰到邊框會從另一側穿出，可以繼續遊戲！<br>記得避開自己的身體。</aside></div></section>
   </main>
   <section id="questionBox" class="question-box" hidden><div class="modal"><h2 id="modalTitle">典故配對</h2><div id="clue" class="clue"></div><div id="choices" class="choices"></div><p id="notice" class="notice"></p><div id="explain" class="explain" hidden></div><button id="action" class="again" type="button" hidden>繼續前進</button></div></section>
@@ -41,16 +41,16 @@
       {clue:"這一帶正是龍蛇雜處的聚落，（　　），無所不有。",answer:"三教九流",explain:"三教指儒、釋、道，九流指各家學派；後泛指各行各業、各種人物。"}
     ];
     const secondUnit=[
-      {clue:"指雖然沒有直接殺人，卻對被殺者負有責任，心中有歉疚之情。",answer:"我不殺伯仁，伯仁因我而死",explain:"王導事後才知道周顗（字伯仁）曾為自己求情，悔恨當初沒有出言救他。"},
-      {clue:"比喻物輕而情意深重。",answer:"千里鵝毛",explain:"從千里之外送來的鵝毛雖輕，卻承載了送禮人的深厚情意。"},
-      {clue:"比喻事成之後，有功之人即遭到殺戮或見棄的命運。",answer:"兔死狗烹",explain:"野兔捕盡，獵狗便遭烹殺。獵狗比喻立下功勞後遭到拋棄的人。"},
-      {clue:"比喻踰越自己的職分而代人做事。",answer:"越俎代庖",explain:"俎是放祭品的器具，庖指廚師。主持祭祀的人跨過俎去代替廚師做菜，就是超出自己的職責。"},
-      {clue:"比喻代人受罪過的人。",answer:"替罪羊",explain:"羊替人背負罪過，因此用來比喻代人承擔過錯或處罰的人。"},
-      {clue:"他見到別人做這門生意獲利甚多，欣羨之餘也想（　　）。",answer:"分杯羹",explain:"羹是濃湯。從別人的湯裡分得一杯，比喻分享利益。"},
-      {clue:"他為了兒子的第一份工作，（　　），費盡苦心。",answer:"逢人說項",explain:"唐代楊敬之賞識項斯，遇人便稱讚他。這裡指父親四處替兒子說好話。"},
-      {clue:"明明是他自己的錯，卻派無辜的同事（　　），導致團隊關係緊張。",answer:"李代桃僵",explain:"李樹替桃樹受蟲害而枯死，比喻代人受過。這裡要填的是同事替他承擔過錯的行為。"},
-      {clue:"職場上人們為了生存，不得不像（　　）般不斷改變立場。",answer:"牆頭草",explain:"牆頭上的草隨風倒，比喻沒有固定立場、隨形勢改變態度的人。"},
-      {clue:"這家公司為了提升競爭力，積極（　　），招攬優秀人才。",answer:"吐哺握髮",explain:"周公為了接待賢士，吃飯時吐出口中的食物，洗頭時握著濕髮就出來迎客，形容求才心切。"}
+      {clue:"指風度翩翩、意氣風發的青年才俊，或指彷徨苦惱的少年。",answer:"慘綠少年",explain:"「慘綠」原指淺綠色。典故中的綠衣少年風采出眾，後人也用這個詞形容憂鬱苦惱的少年。"},
+      {clue:"指的是一種平等協商、無階級差異的會議形式。",answer:"圓桌會議",explain:"圓桌沒有首席之分，象徵與會者地位平等，都能表達意見。"},
+      {clue:"指人迫於群眾壓力，放棄個人理智，追隨大眾的思想與行為。",answer:"飲狂泉",explain:"故事中，國人喝了泉水都發狂，反而認為清醒的國王不正常。國王最後也喝了泉水，以求和眾人一樣。"},
+      {clue:"指故鄉的父執兄長輩。",answer:"江東父老",explain:"項羽兵敗後，自覺無顏面對江東的父老。後來用「江東父老」泛指家鄉的長輩。"},
+      {clue:"比喻學習受到干擾，成效不佳，或環境對人的影響很大。",answer:"一傅眾咻",explain:"「傅」是教導，「咻」是喧擾。一個人教齊國話，許多人卻在旁邊說楚國話，學習自然很難見效。"},
+      {clue:"這回多虧公司的（　　），才揭露了內部的貪汙問題。",answer:"吹哨人",explain:"吹哨是發出警訊。「吹哨人」指揭發組織內部違法或不當行為的人。"},
+      {clue:"他本懷有理想，但環境讓他（　　），變得虛榮貪婪。",answer:"橘化為枳",explain:"古人說橘樹移到淮河以北便成了枳。這裡比喻人受到環境影響，性情變壞。"},
+      {clue:"小天在跨部門會議上（　　），主動承擔這個項目的策畫工作。",answer:"毛遂自薦",explain:"毛遂主動推薦自己隨平原君出使楚國。小天也主動請纓，願意承擔工作。"},
+      {clue:"這些黑幫分子（　　），非法勾結攫取利益。",answer:"沆瀣一氣",explain:"唐代考官崔沆錄取崔瀣，時人把兩人的名字合在一起打趣。後來用來形容彼此勾結、一起做壞事。"},
+      {clue:"公司政策失誤引發了（　　），也使內鬥矛盾日益加劇。",answer:"骨牌效應",explain:"推倒第一張骨牌，後面的牌也接連倒下。這裡比喻一次政策失誤引起一連串後果。"}
     ];
     let pairs=firstUnit;
     const $=s=>document.querySelector(s),canvas=$("#board"),ctx=canvas.getContext("2d"),intro=$("#intro"),game=$("#game"),box=$("#questionBox"),scoreEl=$("#score"),progressEl=$("#progress"),timerEl=$("#timer"),clueEl=$("#clue"),choicesEl=$("#choices"),notice=$("#notice"),explainEl=$("#explain"),action=$("#action"),modalTitle=$("#modalTitle");
@@ -60,7 +60,7 @@
     function spawnFood(){let p;do{p={x:Math.floor(Math.random()*grid),y:Math.floor(Math.random()*grid)}}while(snake.some(s=>s.x===p.x&&s.y===p.y));food=p}
     function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);for(let y=0;y<grid;y++)for(let x=0;x<grid;x++){ctx.fillStyle=(x+y)%2?"#c7eaa3":"#d9f2b9";ctx.fillRect(x*cell,y*cell,cell,cell)}ctx.fillStyle="#ef9a45";ctx.beginPath();ctx.arc((food.x+.5)*cell,(food.y+.5)*cell,cell*.33,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff8da";ctx.font=`900 ${cell*.46}px Microsoft JhengHei`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("典",(food.x+.5)*cell,(food.y+.53)*cell);snake.forEach((part,i)=>{ctx.fillStyle=i===0?"#357c5c":"#65a96c";ctx.beginPath();ctx.roundRect(part.x*cell+3,part.y*cell+3,cell-6,cell-6,9);ctx.fill();if(i===0){ctx.fillStyle="#fff";ctx.beginPath();ctx.arc((part.x+.33)*cell,(part.y+.34)*cell,3,0,Math.PI*2);ctx.arc((part.x+.67)*cell,(part.y+.34)*cell,3,0,Math.PI*2);ctx.fill()}})}
     function step(){if(!running||waiting||paused)return;dir=nextDir;const head={x:(snake[0].x+dir.x+grid)%grid,y:(snake[0].y+dir.y+grid)%grid};const eating=head.x===food.x&&head.y===food.y;const body=eating?snake:snake.slice(0,-1);if(body.some(s=>s.x===head.x&&s.y===head.y)){restart("小蛇碰到自己的身體了，從第一題再來！");return}snake.unshift(head);if(eating){waiting=true;draw();ask()}else snake.pop();draw()}
-    function ask(){const q=deck[index];modalTitle.textContent="吃到典故球！請完成配對";clueEl.textContent=q.clue;notice.textContent="";explainEl.hidden=true;action.hidden=true;choicesEl.innerHTML="";const options=shuffle([q.answer,...shuffle(pairs.map(p=>p.answer).filter(a=>a!==q.answer&&![q.answer,a].every(word=>["替罪羊","李代桃僵"].includes(word)))).slice(0,3)]);options.forEach(option=>{const b=document.createElement("button");b.className="choice";b.textContent=option;b.onclick=()=>answer(option);choicesEl.append(b)});box.hidden=false}
+    function ask(){const q=deck[index];modalTitle.textContent="吃到典故球！請完成配對";clueEl.textContent=q.clue;notice.textContent="";explainEl.hidden=true;action.hidden=true;choicesEl.innerHTML="";const options=shuffle([q.answer,...shuffle(pairs.map(p=>p.answer).filter(a=>a!==q.answer)).slice(0,3)]);options.forEach(option=>{const b=document.createElement("button");b.className="choice";b.textContent=option;b.onclick=()=>answer(option);choicesEl.append(b)});box.hidden=false}
     function answer(option){const q=deck[index];choicesEl.querySelectorAll("button").forEach(b=>b.disabled=true);if(option===q.answer){score++;index++;scoreEl.textContent=`${score} / 10`;progressEl.textContent=index===10?"完成！":`${index+1} / 10`;box.hidden=true;if(index===10){finish()}else{spawnFood();draw();waiting=false}}else{notice.style.color="#a13d34";notice.textContent="答錯了，請看解析後重新開始。";explainEl.hidden=false;explainEl.textContent=`正確答案：${q.answer}。${q.explain}`;action.hidden=false;action.textContent="重新開始";action.onclick=()=>{box.hidden=true;restart()}}}
     let startedAt=0;
     function refreshTime(){time=(performance.now()-startedAt)/1000;timerEl.textContent=time.toFixed(1)}
