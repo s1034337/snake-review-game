@@ -23,7 +23,7 @@
 <body>
   <main>
     <header class="hero"><h1>讀文史知典故配對練習</h1><div class="teacher">阿禎老師</div><p class="scope">考題範圍：第貳篇第一單元〈各行各業〉</p></header>
-    <section id="intro" class="intro"><h2>吃典故，答配對！</h2><label>選擇題庫 <select id="unit" style="font:inherit;font-weight:700;color:#61422e;background:#fffaf0;padding:8px;border:2px solid #bd91af;border-radius:10px"><option>第一單元〈各行各業〉</option><option>第二單元〈環境團體〉</option></select></label><dl class="instructions"><div><dt>操作方式</dt><dd>在草地上滑動，或點選方向按鈕控制小蛇；電腦也可使用方向鍵。</dd></div><div><dt>配對作答</dt><dd>吃到「典」字球後，選出正確典故。答對，小蛇會立即繼續前進。</dd></div><div><dt>答錯解析</dt><dd>答錯會顯示正確答案與解析，閱讀後按「重新開始」重玩。</dd></div><div><dt>移動規則</dt><dd>碰到邊框會從另一側穿出，請避開自己的身體。</dd></div><div><dt>計時挑戰</dt><dd>按下開始即計時，10 題全對時停止，完成秒數最少者獲勝。按暫停時，競速計時仍持續。</dd></div></dl><button id="start" class="start" type="button">開始挑戰！</button></section>
+    <section id="intro" class="intro"><h2>吃典故，答配對！</h2><label>選擇題庫 <select id="unit" style="font:inherit;font-weight:700;color:#61422e;background:#fffaf0;padding:8px;border:2px solid #bd91af;border-radius:10px"><option>第一單元〈各行各業〉</option><option>第二單元〈環境團體〉</option><option>第三單元〈男女有別〉</option></select></label><dl class="instructions"><div><dt>操作方式</dt><dd>在草地上滑動，或點選方向按鈕控制小蛇；電腦也可使用方向鍵。</dd></div><div><dt>配對作答</dt><dd>吃到「典」字球後，選出正確典故。答對，小蛇會立即繼續前進。</dd></div><div><dt>答錯解析</dt><dd>答錯會顯示正確答案與解析，閱讀後按「重新開始」重玩。</dd></div><div><dt>移動規則</dt><dd>碰到邊框會從另一側穿出，請避開自己的身體。</dd></div><div><dt>計時挑戰</dt><dd>按下開始即計時，10 題全對時停止，完成秒數最少者獲勝。按暫停時，競速計時仍持續。</dd></div></dl><button id="start" class="start" type="button">開始挑戰！</button></section>
     <section id="game" class="game" hidden><div class="status"><div class="stat">已答對<b id="score">0 / 10</b></div><div class="stat">目前題目<b id="progress">1 / 10</b></div><div class="stat">挑戰秒數<b id="timer">0</b></div></div><div class="play-area"><div><div class="canvas-wrap"><canvas id="board" width="560" height="560" aria-label="典故貪食蛇遊戲區"></canvas></div><div class="controls" aria-label="方向控制"><button data-dir="up">↑</button><button data-dir="left">←</button><button data-dir="down">↓</button><button data-dir="right">→</button></div></div><aside class="guide"><h3>玩法</h3>使用鍵盤方向鍵，或下方按鈕控制小蛇。<br>吃到「典」字球後，選出正確典故。<br>碰到邊框會從另一側穿出，可以繼續遊戲！<br>記得避開自己的身體。</aside></div></section>
   </main>
   <section id="questionBox" class="question-box" hidden><div class="modal"><h2 id="modalTitle">典故配對</h2><div id="clue" class="clue"></div><div id="choices" class="choices"></div><p id="notice" class="notice"></p><div id="explain" class="explain" hidden></div><button id="action" class="again" type="button" hidden>繼續前進</button></div></section>
@@ -52,6 +52,19 @@
       {clue:"這些黑幫分子（　　），非法勾結攫取利益。",answer:"沆瀣一氣",explain:"唐代考官崔沆錄取崔瀣，時人把兩人的名字合在一起打趣。後來用來形容彼此勾結、一起做壞事。"},
       {clue:"公司政策失誤引發了（　　），也使內鬥矛盾日益加劇。",answer:"骨牌效應",explain:"推倒第一張骨牌，後面的牌也接連倒下。這裡比喻一次政策失誤引起一連串後果。"}
     ];
+    const thirdUnit=[
+      {clue:"把自己得不到而別人卻擁有的東西，說成不好。",answer:"酸葡萄心態",explain:"寓言中的狐狸吃不到葡萄，就說葡萄是酸的。用貶低自己得不到的東西來安慰自己，就是酸葡萄心態。"},
+      {clue:"比喻帶侮辱性或不懷好意的施捨。",answer:"嗟來食",explain:"《禮記》記載，黔敖用「嗟！來食！」招呼飢餓的路人。路人覺得這樣的呼喝有辱尊嚴，寧可挨餓也不接受。"},
+      {clue:"比喻對某種事情有豐富的閱歷，自然造詣精深。",answer:"三折肱而成良醫",explain:"「肱」指上臂。多次折傷手臂，便熟悉治傷的方法。比喻經歷多了，就能掌握其中的訣竅。"},
+      {clue:"比喻熱情迎接賓客。",answer:"倒屣相迎",explain:"「屣」指鞋子。蔡邕聽說王粲來訪，急著出門迎接，連鞋子都穿反了，可見他多麼看重這位客人。"},
+      {clue:"比喻沒事不登門造訪，上門必有事相求。",answer:"無事不登三寶殿",explain:"「三寶殿」指佛寺的殿堂。拜訪別人時說這句話，常是為了引出接下來要拜託對方的事。"},
+      {clue:"學校做為（　　），為友校的交換學生舉辦了歡迎晚會。",answer:"東道主",explain:"鄭國曾表示願意為秦國往來的使者提供食宿，做東方道路上的主人。這裡指負責接待交換學生的學校。"},
+      {clue:"他厚著臉皮去求她，沒想到還是吃了（　　）。",answer:"閉門羹",explain:"主人關門不見客，來訪者就像吃了一碗「閉門羹」。這裡指他開口求助，仍遭到拒絕。"},
+      {clue:"他在我最困難的時候（　　），令我十分感激。",answer:"雪中送炭",explain:"下雪天送來取暖的炭，正好解了燃眉之急。比喻在別人最需要的時候給予幫助。"},
+      {clue:"為了顧全大局，他不得不（　　），忍氣吞聲。",answer:"唾面自乾",explain:"婁師德勸弟弟，即使別人把口水吐在臉上，也讓它自己乾，以免激怒對方。後用來形容受辱時極力忍讓。"},
+      {clue:"他被房東下了（　　），只好開始找新房子。",answer:"逐客令",explain:"秦王曾下令驅逐來自其他諸侯國的客卿。後來把要求客人離開的話稱為「逐客令」，這裡指房東要求房客搬走。"}
+    ];
+    const units=[firstUnit,secondUnit,thirdUnit];
     let pairs=firstUnit;
     const $=s=>document.querySelector(s),canvas=$("#board"),ctx=canvas.getContext("2d"),intro=$("#intro"),game=$("#game"),box=$("#questionBox"),scoreEl=$("#score"),progressEl=$("#progress"),timerEl=$("#timer"),clueEl=$("#clue"),choicesEl=$("#choices"),notice=$("#notice"),explainEl=$("#explain"),action=$("#action"),modalTitle=$("#modalTitle");
     const grid=14,cell=canvas.width/grid;let snake=[],dir={x:1,y:0},nextDir={x:1,y:0},food={x:9,y:7},deck=[],index=0,score=0,time=0,timer=null,loop=null,running=false,waiting=false;
@@ -76,7 +89,7 @@
     document.addEventListener("visibilitychange",()=>{if(document.hidden&&running&&!waiting)setPaused(true)});
     const hint=document.createElement("div");hint.className="touch-hint";hint.innerHTML='<span>操作：滑動草地，或點選方向鍵轉彎。</span><span>暫停：點選中央按鈕；競速計時仍持續。</span>';$(".controls").after(hint);const unit=$("#unit");
     function selectUnit(){
-      pairs=unit.selectedIndex===1?secondUnit:firstUnit;
+      pairs=units[unit.selectedIndex];
       $(".scope").textContent="考題範圍：第貳篇"+unit.selectedOptions[0].textContent;
     }
     unit.onchange=selectUnit;
