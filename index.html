@@ -23,12 +23,12 @@
 <body>
   <main>
     <header class="hero"><h1>讀文史知典故配對練習</h1><div class="teacher">阿禎老師</div><p class="scope">考題範圍：第貳篇第一單元〈各行各業〉</p></header>
-    <section id="intro" class="intro"><h2>吃典故，答配對！</h2><dl class="instructions"><div><dt>操作方式</dt><dd>在草地上滑動，或點選方向按鈕控制小蛇；電腦也可使用方向鍵。</dd></div><div><dt>配對作答</dt><dd>吃到「典」字球後，選出正確典故。答對，小蛇會立即繼續前進。</dd></div><div><dt>答錯解析</dt><dd>答錯會顯示正確答案與解析，閱讀後按「重新開始」重玩。</dd></div><div><dt>移動規則</dt><dd>碰到邊框會從另一側穿出，請避開自己的身體。</dd></div><div><dt>計時挑戰</dt><dd>按下開始即計時，10 題全對時停止，完成秒數最少者獲勝。按暫停時，競速計時仍持續。</dd></div></dl><button id="start" class="start" type="button">開始挑戰！</button></section>
+    <section id="intro" class="intro"><h2>吃典故，答配對！</h2><label>選擇題庫 <select id="unit" style="font:inherit;font-weight:700;color:#61422e;background:#fffaf0;padding:8px;border:2px solid #bd91af;border-radius:10px"><option>第一單元〈各行各業〉</option><option>第二單元（典故配對）</option></select></label><dl class="instructions"><div><dt>操作方式</dt><dd>在草地上滑動，或點選方向按鈕控制小蛇；電腦也可使用方向鍵。</dd></div><div><dt>配對作答</dt><dd>吃到「典」字球後，選出正確典故。答對，小蛇會立即繼續前進。</dd></div><div><dt>答錯解析</dt><dd>答錯會顯示正確答案與解析，閱讀後按「重新開始」重玩。</dd></div><div><dt>移動規則</dt><dd>碰到邊框會從另一側穿出，請避開自己的身體。</dd></div><div><dt>計時挑戰</dt><dd>按下開始即計時，10 題全對時停止，完成秒數最少者獲勝。按暫停時，競速計時仍持續。</dd></div></dl><button id="start" class="start" type="button">開始挑戰！</button></section>
     <section id="game" class="game" hidden><div class="status"><div class="stat">已答對<b id="score">0 / 10</b></div><div class="stat">目前題目<b id="progress">1 / 10</b></div><div class="stat">挑戰秒數<b id="timer">0</b></div></div><div class="play-area"><div><div class="canvas-wrap"><canvas id="board" width="560" height="560" aria-label="典故貪食蛇遊戲區"></canvas></div><div class="controls" aria-label="方向控制"><button data-dir="up">↑</button><button data-dir="left">←</button><button data-dir="down">↓</button><button data-dir="right">→</button></div></div><aside class="guide"><h3>玩法</h3>使用鍵盤方向鍵，或下方按鈕控制小蛇。<br>吃到「典」字球後，選出正確典故。<br>碰到邊框會從另一側穿出，可以繼續遊戲！<br>記得避開自己的身體。</aside></div></section>
   </main>
   <section id="questionBox" class="question-box" hidden><div class="modal"><h2 id="modalTitle">典故配對</h2><div id="clue" class="clue"></div><div id="choices" class="choices"></div><p id="notice" class="notice"></p><div id="explain" class="explain" hidden></div><button id="action" class="again" type="button" hidden>繼續前進</button></div></section>
   <script>
-    const pairs=[
+    const firstUnit=[
       {clue:"比喻自請從軍或主動請求擔當重任。",answer:"請纓",explain:"漢武帝時，終軍自請持長纓繫住南越王，因此「請纓」比喻自請從軍或主動擔當重任。"},
       {clue:"指主管男女婚姻的神仙，後指媒人。",answer:"月下老人",explain:"傳說月下老人掌管婚姻，後來用來指媒人。"},
       {clue:"指登場演戲或假扮古人、模仿他人。",answer:"優孟衣冠",explain:"優孟穿著已故宰相孫叔敖的衣冠模仿他；後來指登場演戲或模仿他人。"},
@@ -40,6 +40,19 @@
       {clue:"在商場上，他志在（　　），滿心想成為全國首富。",answer:"業紹陶朱",explain:"陶朱公范蠡善於經商致富；「業紹陶朱」指繼承陶朱公的事業，常用以祝商人富裕。"},
       {clue:"這一帶正是龍蛇雜處的聚落，（　　），無所不有。",answer:"三教九流",explain:"三教指儒、釋、道，九流指各家學派；後泛指各行各業、各種人物。"}
     ];
+    const secondUnit=[
+      {clue:"指雖然沒有直接殺人，卻對被殺者負有責任，心中有歉疚之情。",answer:"我不殺伯仁，伯仁因我而死",explain:"王導事後才知道周顗（字伯仁）曾為自己求情，悔恨當初沒有出言救他。"},
+      {clue:"比喻物輕而情意深重。",answer:"千里鵝毛",explain:"從千里之外送來的鵝毛雖輕，卻承載了送禮人的深厚情意。"},
+      {clue:"比喻事成之後，有功之人即遭到殺戮或見棄的命運。",answer:"兔死狗烹",explain:"野兔捕盡，獵狗便遭烹殺。獵狗比喻立下功勞後遭到拋棄的人。"},
+      {clue:"比喻踰越自己的職分而代人做事。",answer:"越俎代庖",explain:"俎是放祭品的器具，庖指廚師。主持祭祀的人跨過俎去代替廚師做菜，就是超出自己的職責。"},
+      {clue:"比喻代人受罪過的人。",answer:"替罪羊",explain:"羊替人背負罪過，因此用來比喻代人承擔過錯或處罰的人。"},
+      {clue:"他見到別人做這門生意獲利甚多，欣羨之餘也想（　　）。",answer:"分杯羹",explain:"羹是濃湯。從別人的湯裡分得一杯，比喻分享利益。"},
+      {clue:"他為了兒子的第一份工作，（　　），費盡苦心。",answer:"逢人說項",explain:"唐代楊敬之賞識項斯，遇人便稱讚他。這裡指父親四處替兒子說好話。"},
+      {clue:"明明是他自己的錯，卻派無辜的同事（　　），導致團隊關係緊張。",answer:"李代桃僵",explain:"李樹替桃樹受蟲害而枯死，比喻代人受過。這裡要填的是同事替他承擔過錯的行為。"},
+      {clue:"比喻沒事不登門造訪，上門必有事相求。",answer:"無事不登三寶殿",explain:"三寶殿指佛寺的殿堂。這句話常用來說明自己這次登門，是有事請對方幫忙。"},
+      {clue:"這家公司為了提升競爭力，積極（　　），招攬優秀人才。",answer:"吐哺握髮",explain:"周公為了接待賢士，吃飯時吐出口中的食物，洗頭時握著濕髮就出來迎客，形容求才心切。"}
+    ];
+    let pairs=firstUnit;
     const $=s=>document.querySelector(s),canvas=$("#board"),ctx=canvas.getContext("2d"),intro=$("#intro"),game=$("#game"),box=$("#questionBox"),scoreEl=$("#score"),progressEl=$("#progress"),timerEl=$("#timer"),clueEl=$("#clue"),choicesEl=$("#choices"),notice=$("#notice"),explainEl=$("#explain"),action=$("#action"),modalTitle=$("#modalTitle");
     const grid=14,cell=canvas.width/grid;let snake=[],dir={x:1,y:0},nextDir={x:1,y:0},food={x:9,y:7},deck=[],index=0,score=0,time=0,timer=null,loop=null,running=false,waiting=false;
     const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
@@ -47,13 +60,13 @@
     function spawnFood(){let p;do{p={x:Math.floor(Math.random()*grid),y:Math.floor(Math.random()*grid)}}while(snake.some(s=>s.x===p.x&&s.y===p.y));food=p}
     function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);for(let y=0;y<grid;y++)for(let x=0;x<grid;x++){ctx.fillStyle=(x+y)%2?"#c7eaa3":"#d9f2b9";ctx.fillRect(x*cell,y*cell,cell,cell)}ctx.fillStyle="#ef9a45";ctx.beginPath();ctx.arc((food.x+.5)*cell,(food.y+.5)*cell,cell*.33,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff8da";ctx.font=`900 ${cell*.46}px Microsoft JhengHei`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("典",(food.x+.5)*cell,(food.y+.53)*cell);snake.forEach((part,i)=>{ctx.fillStyle=i===0?"#357c5c":"#65a96c";ctx.beginPath();ctx.roundRect(part.x*cell+3,part.y*cell+3,cell-6,cell-6,9);ctx.fill();if(i===0){ctx.fillStyle="#fff";ctx.beginPath();ctx.arc((part.x+.33)*cell,(part.y+.34)*cell,3,0,Math.PI*2);ctx.arc((part.x+.67)*cell,(part.y+.34)*cell,3,0,Math.PI*2);ctx.fill()}})}
     function step(){if(!running||waiting||paused)return;dir=nextDir;const head={x:(snake[0].x+dir.x+grid)%grid,y:(snake[0].y+dir.y+grid)%grid};const eating=head.x===food.x&&head.y===food.y;const body=eating?snake:snake.slice(0,-1);if(body.some(s=>s.x===head.x&&s.y===head.y)){restart("小蛇碰到自己的身體了，從第一題再來！");return}snake.unshift(head);if(eating){waiting=true;draw();ask()}else snake.pop();draw()}
-    function ask(){const q=deck[index];modalTitle.textContent="吃到典故球！請完成配對";clueEl.textContent=q.clue;notice.textContent="";explainEl.hidden=true;action.hidden=true;choicesEl.innerHTML="";const options=shuffle([q.answer,...shuffle(pairs.map(p=>p.answer).filter(a=>a!==q.answer)).slice(0,3)]);options.forEach(option=>{const b=document.createElement("button");b.className="choice";b.textContent=option;b.onclick=()=>answer(option);choicesEl.append(b)});box.hidden=false}
+    function ask(){const q=deck[index];modalTitle.textContent="吃到典故球！請完成配對";clueEl.textContent=q.clue;notice.textContent="";explainEl.hidden=true;action.hidden=true;choicesEl.innerHTML="";const options=shuffle([q.answer,...shuffle(pairs.map(p=>p.answer).filter(a=>a!==q.answer&&![q.answer,a].every(word=>["替罪羊","李代桃僵"].includes(word)))).slice(0,3)]);options.forEach(option=>{const b=document.createElement("button");b.className="choice";b.textContent=option;b.onclick=()=>answer(option);choicesEl.append(b)});box.hidden=false}
     function answer(option){const q=deck[index];choicesEl.querySelectorAll("button").forEach(b=>b.disabled=true);if(option===q.answer){score++;index++;scoreEl.textContent=`${score} / 10`;progressEl.textContent=index===10?"完成！":`${index+1} / 10`;box.hidden=true;if(index===10){finish()}else{spawnFood();draw();waiting=false}}else{notice.style.color="#a13d34";notice.textContent="答錯了，請看解析後重新開始。";explainEl.hidden=false;explainEl.textContent=`正確答案：${q.answer}。${q.explain}`;action.hidden=false;action.textContent="重新開始";action.onclick=()=>{box.hidden=true;restart()}}}
     let startedAt=0;
     function refreshTime(){time=(performance.now()-startedAt)/1000;timerEl.textContent=time.toFixed(1)}
     function begin(){deck=shuffle(pairs);index=0;score=0;time=0;scoreEl.textContent="0 / 10";progressEl.textContent="1 / 10";timerEl.textContent="0.0";intro.hidden=true;game.hidden=false;running=true;waiting=false;setPaused(false);clearInterval(loop);clearInterval(timer);resetSnake();startedAt=performance.now();timer=setInterval(refreshTime,100);loop=setInterval(step,matchMedia("(pointer:coarse)").matches?340:240)}
     function restart(message=""){clearInterval(loop);clearInterval(timer);running=false;waiting=false;if(message){modalTitle.textContent="再試一次！";clueEl.textContent=message;choicesEl.innerHTML="";notice.textContent="";explainEl.hidden=true;action.hidden=false;action.textContent="回到開始畫面";action.onclick=()=>{box.hidden=true;game.hidden=true;intro.hidden=false;draw()};box.hidden=false}else begin()}
-    function finish(){refreshTime();clearInterval(loop);clearInterval(timer);running=false;modalTitle.textContent="恭喜全對！";clueEl.textContent=`你完成了第貳篇第一單元〈各行各業〉。秒數最少的挑戰者獲勝！`;notice.style.color="#27734e";notice.textContent=`完成總秒數：${time.toFixed(1)} 秒`;explainEl.hidden=true;choicesEl.innerHTML="";action.hidden=false;action.textContent="回到開始畫面";action.onclick=()=>{box.hidden=true;game.hidden=true;intro.hidden=false;draw()};box.hidden=false}
+    function finish(){refreshTime();clearInterval(loop);clearInterval(timer);running=false;modalTitle.textContent="恭喜全對！";clueEl.textContent=`你完成了第貳篇${unit.selectedOptions[0].textContent}。秒數最少的挑戰者獲勝！`;notice.style.color="#27734e";notice.textContent=`完成總秒數：${time.toFixed(1)} 秒`;explainEl.hidden=true;choicesEl.innerHTML="";action.hidden=false;action.textContent="回到開始畫面";action.onclick=()=>{box.hidden=true;game.hidden=true;intro.hidden=false;draw()};box.hidden=false}
     function changeDirection(name){const dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}},d=dirs[name];if(d&&(d.x!==-dir.x||d.y!==-dir.y))nextDir=d}
     document.addEventListener("keydown",e=>{const names={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right"};if(names[e.key]&&running&&!waiting){e.preventDefault();changeDirection(names[e.key])}});
     document.querySelectorAll("[data-dir]").forEach(b=>{b.setAttribute("aria-label",{up:"向上",left:"向左",down:"向下",right:"向右"}[b.dataset.dir]);b.addEventListener("pointerdown",e=>{e.preventDefault();changeDirection(b.dataset.dir)});b.onclick=()=>changeDirection(b.dataset.dir)});
@@ -61,7 +74,14 @@
     let paused=false;const pauseButton=document.createElement("button");pauseButton.type="button";pauseButton.dataset.pause="";pauseButton.textContent="暫停";pauseButton.setAttribute("aria-label","暫停或繼續遊戲");pauseButton.onclick=()=>{if(running&&!waiting)setPaused(!paused)};$(".controls").append(pauseButton);
     function setPaused(value){paused=value;pauseButton.textContent=paused?"繼續":"暫停";pauseButton.setAttribute("aria-pressed",String(paused));$(".canvas-wrap").classList.toggle("paused",paused)}
     document.addEventListener("visibilitychange",()=>{if(document.hidden&&running&&!waiting)setPaused(true)});
-    const hint=document.createElement("div");hint.className="touch-hint";hint.innerHTML='<span>操作：滑動草地，或點選方向鍵轉彎。</span><span>暫停：點選中央按鈕；競速計時仍持續。</span>';$(".controls").after(hint);$("#start").onclick=begin;resetSnake();
+    const hint=document.createElement("div");hint.className="touch-hint";hint.innerHTML='<span>操作：滑動草地，或點選方向鍵轉彎。</span><span>暫停：點選中央按鈕；競速計時仍持續。</span>';$(".controls").after(hint);const unit=$("#unit");
+    function selectUnit(){
+      pairs=unit.selectedIndex===1?secondUnit:firstUnit;
+      $(".scope").textContent="考題範圍：第貳篇"+unit.selectedOptions[0].textContent;
+    }
+    unit.onchange=selectUnit;
+    selectUnit();
+    $("#start").onclick=begin;resetSnake();
   </script>
 </body>
 </html>
