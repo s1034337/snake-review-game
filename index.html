@@ -23,7 +23,7 @@
 <body>
   <main>
     <header class="hero"><h1>讀文史知典故配對練習</h1><div class="teacher">阿禎老師</div><p class="scope">考題範圍：第貳篇第一單元〈各行各業〉</p></header>
-    <section id="intro" class="intro"><h2>吃典故，答配對！</h2><label>選擇題庫 <select id="unit" style="font:inherit;font-weight:700;color:#61422e;background:#fffaf0;padding:8px;border:2px solid #bd91af;border-radius:10px"><option>第一單元〈各行各業〉</option><option>第二單元〈環境團體〉</option><option>第三單元〈男女有別〉</option><option>第四單元〈物質生活〉</option></select></label><dl class="instructions"><div><dt>操作方式</dt><dd>在草地上滑動，或點選方向按鈕控制小蛇；電腦也可使用方向鍵。</dd></div><div><dt>配對作答</dt><dd>吃到「典」字球後，選出正確典故。答對，小蛇會立即繼續前進。</dd></div><div><dt>答錯解析</dt><dd>答錯會顯示正確答案與解析，閱讀後按「重新開始」重玩。</dd></div><div><dt>移動規則</dt><dd>碰到邊框會從另一側穿出，請避開自己的身體。</dd></div><div><dt>計時挑戰</dt><dd>按下開始即計時，10 題全對時停止，完成秒數最少者獲勝。按暫停時，競速計時仍持續。</dd></div></dl><button id="start" class="start" type="button">開始挑戰！</button></section>
+    <section id="intro" class="intro"><h2>吃典故，答配對！</h2><label>選擇題庫 <select id="unit" style="font:inherit;font-weight:700;color:#61422e;background:#fffaf0;padding:8px;border:2px solid #bd91af;border-radius:10px"><option>第一單元〈各行各業〉</option><option>第二單元〈環境團體〉</option><option>第三單元〈男女有別〉</option><option>第四單元〈物質生活〉</option><option>第五單元〈醫學法律〉</option></select></label><dl class="instructions"><div><dt>操作方式</dt><dd>在草地上滑動，或點選方向按鈕控制小蛇；電腦也可使用方向鍵。</dd></div><div><dt>配對作答</dt><dd>吃到「典」字球後，選出正確典故。答對，小蛇會立即繼續前進。</dd></div><div><dt>答錯解析</dt><dd>答錯會顯示正確答案與解析，閱讀後按「重新開始」重玩。</dd></div><div><dt>移動規則</dt><dd>碰到邊框會從另一側穿出，請避開自己的身體。</dd></div><div><dt>計時挑戰</dt><dd>按下開始即計時，10 題全對時停止，完成秒數最少者獲勝。按暫停時，競速計時仍持續。</dd></div></dl><button id="start" class="start" type="button">開始挑戰！</button></section>
     <section id="game" class="game" hidden><div class="status"><div class="stat">已答對<b id="score">0 / 10</b></div><div class="stat">目前題目<b id="progress">1 / 10</b></div><div class="stat">挑戰秒數<b id="timer">0</b></div></div><div class="play-area"><div><div class="canvas-wrap"><canvas id="board" width="560" height="560" aria-label="典故貪食蛇遊戲區"></canvas></div><div class="controls" aria-label="方向控制"><button data-dir="up">↑</button><button data-dir="left">←</button><button data-dir="down">↓</button><button data-dir="right">→</button></div></div><aside class="guide"><h3>玩法</h3>使用鍵盤方向鍵，或下方按鈕控制小蛇。<br>吃到「典」字球後，選出正確典故。<br>碰到邊框會從另一側穿出，可以繼續遊戲！<br>記得避開自己的身體。</aside></div></section>
   </main>
   <section id="questionBox" class="question-box" hidden><div class="modal"><h2 id="modalTitle">典故配對</h2><div id="clue" class="clue"></div><div id="choices" class="choices"></div><p id="notice" class="notice"></p><div id="explain" class="explain" hidden></div><button id="action" class="again" type="button" hidden>繼續前進</button></div></section>
@@ -76,7 +76,19 @@
       {clue:"我們的老闆是個（　　），無論是過節還是平日，從來不請我們吃飯。",answer:"鐵公雞",explain:"鐵做的公雞連一根毛都拔不下來。用「鐵公雞」形容一毛不拔、非常吝嗇的人。"},
       {clue:"為政者應該體察民情，不能（　　），脫離人群。",answer:"不吃煙火食",explain:"「煙火食」指人間煮熟的食物。這裡用「不吃煙火食」比喻為政者遠離百姓的日常生活，不了解民間疾苦。"}
     ];
-    const units=[firstUnit,secondUnit,thirdUnit,fourthUnit];
+    const fifthUnit=[
+      {clue:"稱頌醫生的仁心仁術，如春日的溫煦。",answer:"杏林春暖",explain:"相傳董奉替人治病不收錢，只請病癒的人種下杏樹，日久成林。「杏林」因此成為醫界的代稱，「春暖」則點出醫者帶給病人的溫暖。"},
+      {clue:"比喻有冤獄。",answer:"六月飛霜",explain:"相傳鄒衍蒙冤入獄，仰天長嘆，盛夏六月竟降下寒霜。後人用這種反常的天象比喻有人含冤。"},
+      {clue:"扁鵲為戰國時名醫。比喻人的醫術精良。",answer:"扁鵲重生",explain:"相傳扁鵲曾救醒被誤認為已死的虢國太子。稱讚一位醫生如同扁鵲重生，就是說他的醫術十分高明。"},
+      {clue:"指良藥或歌頌醫家救人的功績。",answer:"橘井泉香",explain:"相傳蘇耽囑咐母親，疫病流行時可用家中的橘葉和井水救人。後人便用「橘井泉香」讚頌醫者救人的功績。"},
+      {clue:"古代神獸，被視為清平光明的象徵。",answer:"獬豸",explain:"傳說獬豸能辨別是非，遇到爭訟時，會用角去觸理虧的一方。因此人們用牠象徵司法公正。"},
+      {clue:"這位外科醫生是業界器官移植手術專家，堪稱（　　）。",answer:"華佗再世",explain:"華佗以外科醫術聞名。題目特別提到器官移植手術，正是用名醫華佗來稱讚這位外科專家的技術。"},
+      {clue:"這位法官判案一向公正無私，可說是（　　）。",answer:"秦鏡高懸",explain:"相傳秦宮有一面能照見人心的寶鏡。用「秦鏡高懸」形容法官能明辨是非、公正斷案。"},
+      {clue:"已逝的門諾醫院院長，多年為東部醫療奉獻，（　　），贏得人們的敬重和懷念。",answer:"功同良相",explain:"良相治理國家、造福百姓，良醫救治病人、守護生命。這裡把院長的貢獻比作賢能宰相的功績。"},
+      {clue:"這名老中醫將畢生精力奉獻於（　　）之術，造福上萬名病患。",answer:"岐黃",explain:"「岐」指岐伯，「黃」指黃帝。《黃帝內經》中有許多兩人討論醫理的問答，因此「岐黃之術」指中醫醫術。"},
+      {clue:"法律不允許我們（　　），要透過合法途徑解決紛爭。",answer:"以牙還牙，以眼還眼",explain:"這句話指用對方傷害自己的方式報復對方。句中的「透過合法途徑」提醒我們，遇到紛爭應依法處理，避免私下報復。"}
+    ];
+    const units=[firstUnit,secondUnit,thirdUnit,fourthUnit,fifthUnit];
     let pairs=firstUnit;
     const $=s=>document.querySelector(s),canvas=$("#board"),ctx=canvas.getContext("2d"),intro=$("#intro"),game=$("#game"),box=$("#questionBox"),scoreEl=$("#score"),progressEl=$("#progress"),timerEl=$("#timer"),clueEl=$("#clue"),choicesEl=$("#choices"),notice=$("#notice"),explainEl=$("#explain"),action=$("#action"),modalTitle=$("#modalTitle");
     const grid=14,cell=canvas.width/grid;let snake=[],dir={x:1,y:0},nextDir={x:1,y:0},food={x:9,y:7},deck=[],index=0,score=0,time=0,timer=null,loop=null,running=false,waiting=false;
