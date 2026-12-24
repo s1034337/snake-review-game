@@ -23,7 +23,7 @@
 <body>
   <main>
     <header class="hero"><h1>讀文史知典故配對練習</h1><div class="teacher">阿禎老師</div><p class="scope">考題範圍：第貳篇第一單元〈各行各業〉</p></header>
-    <section id="intro" class="intro"><h2>吃典故，答配對！</h2><label>選擇題庫 <select id="unit" style="font:inherit;font-weight:700;color:#61422e;background:#fffaf0;padding:8px;border:2px solid #bd91af;border-radius:10px"><option>第一單元〈各行各業〉</option><option>第二單元〈環境團體〉</option><option>第三單元〈男女有別〉</option></select></label><dl class="instructions"><div><dt>操作方式</dt><dd>在草地上滑動，或點選方向按鈕控制小蛇；電腦也可使用方向鍵。</dd></div><div><dt>配對作答</dt><dd>吃到「典」字球後，選出正確典故。答對，小蛇會立即繼續前進。</dd></div><div><dt>答錯解析</dt><dd>答錯會顯示正確答案與解析，閱讀後按「重新開始」重玩。</dd></div><div><dt>移動規則</dt><dd>碰到邊框會從另一側穿出，請避開自己的身體。</dd></div><div><dt>計時挑戰</dt><dd>按下開始即計時，10 題全對時停止，完成秒數最少者獲勝。按暫停時，競速計時仍持續。</dd></div></dl><button id="start" class="start" type="button">開始挑戰！</button></section>
+    <section id="intro" class="intro"><h2>吃典故，答配對！</h2><label>選擇題庫 <select id="unit" style="font:inherit;font-weight:700;color:#61422e;background:#fffaf0;padding:8px;border:2px solid #bd91af;border-radius:10px"><option>第一單元〈各行各業〉</option><option>第二單元〈環境團體〉</option><option>第三單元〈男女有別〉</option><option>第四單元〈物質生活〉</option></select></label><dl class="instructions"><div><dt>操作方式</dt><dd>在草地上滑動，或點選方向按鈕控制小蛇；電腦也可使用方向鍵。</dd></div><div><dt>配對作答</dt><dd>吃到「典」字球後，選出正確典故。答對，小蛇會立即繼續前進。</dd></div><div><dt>答錯解析</dt><dd>答錯會顯示正確答案與解析，閱讀後按「重新開始」重玩。</dd></div><div><dt>移動規則</dt><dd>碰到邊框會從另一側穿出，請避開自己的身體。</dd></div><div><dt>計時挑戰</dt><dd>按下開始即計時，10 題全對時停止，完成秒數最少者獲勝。按暫停時，競速計時仍持續。</dd></div></dl><button id="start" class="start" type="button">開始挑戰！</button></section>
     <section id="game" class="game" hidden><div class="status"><div class="stat">已答對<b id="score">0 / 10</b></div><div class="stat">目前題目<b id="progress">1 / 10</b></div><div class="stat">挑戰秒數<b id="timer">0</b></div></div><div class="play-area"><div><div class="canvas-wrap"><canvas id="board" width="560" height="560" aria-label="典故貪食蛇遊戲區"></canvas></div><div class="controls" aria-label="方向控制"><button data-dir="up">↑</button><button data-dir="left">←</button><button data-dir="down">↓</button><button data-dir="right">→</button></div></div><aside class="guide"><h3>玩法</h3>使用鍵盤方向鍵，或下方按鈕控制小蛇。<br>吃到「典」字球後，選出正確典故。<br>碰到邊框會從另一側穿出，可以繼續遊戲！<br>記得避開自己的身體。</aside></div></section>
   </main>
   <section id="questionBox" class="question-box" hidden><div class="modal"><h2 id="modalTitle">典故配對</h2><div id="clue" class="clue"></div><div id="choices" class="choices"></div><p id="notice" class="notice"></p><div id="explain" class="explain" hidden></div><button id="action" class="again" type="button" hidden>繼續前進</button></div></section>
@@ -64,7 +64,19 @@
       {clue:"為了顧全大局，他不得不（　　），忍氣吞聲。",answer:"唾面自乾",explain:"婁師德勸弟弟，即使別人把口水吐在臉上，也讓它自己乾，以免激怒對方。後用來形容受辱時極力忍讓。"},
       {clue:"他被房東下了（　　），只好開始找新房子。",answer:"逐客令",explain:"秦王曾下令驅逐來自其他諸侯國的客卿。後來把要求客人離開的話稱為「逐客令」，這裡指房東要求房客搬走。"}
     ];
-    const units=[firstUnit,secondUnit,thirdUnit];
+    const fourthUnit=[
+      {clue:"指人或追求名利，或隱居山林，各有所好。",answer:"鐘鼎山林",explain:"古代富貴人家用膳時鳴鐘列鼎，因此「鐘鼎」代表富貴生活。「山林」則代表隱居生活，兩者各有人喜愛。"},
+      {clue:"指安穩快樂的居身處所。",answer:"安樂窩",explain:"宋代邵雍把自己的住處取名為「安樂窩」。後來人們也用這個詞稱呼讓自己住得舒適、安心的地方。"},
+      {clue:"形容錢財窘乏，經濟困難。",answer:"阮囊羞澀",explain:"相傳阮孚的錢袋裡只留著一枚錢，免得空空的錢袋感到羞愧。後來用「阮囊羞澀」形容手頭拮据。"},
+      {clue:"「酒」的代稱。",answer:"杜康",explain:"相傳杜康善於釀酒。曹操〈短歌行〉說「何以解憂？唯有杜康」，詩中的杜康就是指酒。"},
+      {clue:"比喻生活清貧、簡單。",answer:"簞食瓢飲",explain:"《論語》記載，顏回用竹器盛飯、用瓢舀水喝，生活雖然清苦，仍能自得其樂。"},
+      {clue:"如果大家不嫌棄，改天請到（　　）小聚深聊一番。",answer:"蝸居",explain:"蝸牛的殼很小，因而用「蝸居」形容狹小的住所。說話的人邀請朋友來家裡，用這個詞謙稱自己的住處。"},
+      {clue:"一個人若活在自己的（　　），就會見識淺薄。",answer:"象牙塔",explain:"「象牙塔」比喻與現實生活隔絕的理想世界。只待在自己的小天地裡，就難以了解外面的世界。"},
+      {clue:"你可得把皮夾裡的（　　）看好，免得又被人偷走。",answer:"孔方兄",explain:"古代銅錢外圓內方，中間有個方孔，因此人們把錢戲稱為「孔方兄」。"},
+      {clue:"我們的老闆是個（　　），無論是過節還是平日，從來不請我們吃飯。",answer:"鐵公雞",explain:"鐵做的公雞連一根毛都拔不下來。用「鐵公雞」形容一毛不拔、非常吝嗇的人。"},
+      {clue:"為政者應該體察民情，不能（　　），脫離人群。",answer:"不吃煙火食",explain:"「煙火食」指人間煮熟的食物。這裡用「不吃煙火食」比喻為政者遠離百姓的日常生活，不了解民間疾苦。"}
+    ];
+    const units=[firstUnit,secondUnit,thirdUnit,fourthUnit];
     let pairs=firstUnit;
     const $=s=>document.querySelector(s),canvas=$("#board"),ctx=canvas.getContext("2d"),intro=$("#intro"),game=$("#game"),box=$("#questionBox"),scoreEl=$("#score"),progressEl=$("#progress"),timerEl=$("#timer"),clueEl=$("#clue"),choicesEl=$("#choices"),notice=$("#notice"),explainEl=$("#explain"),action=$("#action"),modalTitle=$("#modalTitle");
     const grid=14,cell=canvas.width/grid;let snake=[],dir={x:1,y:0},nextDir={x:1,y:0},food={x:9,y:7},deck=[],index=0,score=0,time=0,timer=null,loop=null,running=false,waiting=false;
